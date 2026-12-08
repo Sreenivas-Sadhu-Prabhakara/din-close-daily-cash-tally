@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Din-Close — daily cash tally app for kirana shops and sari-sari stores · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for closing the shop at night: opening cash plus cash sales, less UPI/GCash, credit, purchases, expenses and personal drawings, gives the cash that should be in the drawer. Count it and see the gap. All data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Din-Close — daily cash tally for small shops">
+<meta property="og:description" content="One screen at closing time: what should be in the drawer, what is, and the gap. Works offline, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">daily cash tally</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail · India + Philippines</div>
+      <h1>Din-Close — daily cash tally for kirana shops and sari-sari stores</h1>
+      <p class="lede">It is 9:30 at night and someone has to close the shop. Sales were part cash, part UPI or GCash, a few regulars took goods on credit, the milk supplier was paid from the drawer, and someone took &#8377;500 for groceries at home. Din-Close turns all of that into one number &mdash; the cash that should be in the drawer &mdash; then you count the notes and see the gap.</p>
+      <div class="who">
+        <span class="pill">Shop owners, and the family member who closes the shop each night</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>One screen, top to bottom, in the order you close the shop:</p>
+        <ol class="steps">
+          <li><strong>Opening cash</strong> &mdash; the float that was in the drawer this morning. Filled in for you from last night&rsquo;s close.</li>
+          <li><strong>Total sales</strong> from the bill book, POS or notebook &mdash; all of it, however it was paid.</li>
+          <li>Take out the slices that never reached the drawer: <strong>paid by UPI</strong> (or <strong>GCash / Maya</strong>) and <strong>given on credit</strong> (udhaar / utang), customer by customer. What remains is cash sales.</li>
+          <li>Add <strong>old credit collected in cash</strong> and any <strong>other cash put in</strong>.</li>
+          <li>Take away <strong>stock purchases</strong> and <strong>shop expenses</strong> paid from the drawer, the <strong>owner&rsquo;s personal drawings</strong>, and cash <strong>sent to the bank or safe</strong>.</li>
+          <li><strong>Count the drawer</strong> note by note (&#8377;500, &#8377;200 &hellip; or &#8369;1000, &#8369;500 &hellip; down to 1 sentimo), or as one figure.</li>
+          <li>The top of the screen shows <strong>expected</strong>, <strong>counted</strong> and the <strong>gap</strong>, in red when short, as you type.</li>
+          <li><strong>Close the day</strong>, say how much stays in the drawer for tomorrow, and copy a short message for the owner.</li>
+        </ol>
+        <p>Closed days are kept with a 7-day and 30-day view: days short, total short, the worst day, days over, and how much the owner took for personal use. A copy of every closed day can be taken as CSV for the accountant.</p>
+
+        <h2>The sum it does</h2>
+<pre><code>cash sales    = total sales − paid by UPI/GCash/Maya − given on credit
+expected cash = opening cash + cash sales
+              + old credit collected in cash + other cash put in
+              − cash purchases − cash expenses
+              − owner's personal drawings − cash sent to bank/safe
+gap           = counted cash − expected cash      (negative = short)</code></pre>
+        <p>Every amount is held as whole paise or centavos, so a balanced drawer shows a gap of exactly zero. A small <em>allowed difference</em> can be set in settings if the shop does not want to chase a few rupees of change; it is zero until you change it.</p>
+
+        <h2>Worked example</h2>
+        <p>A kirana in Bengaluru, one evening:</p>
+<pre><code>Opening cash                       ₹2,000
+Total sales (bill book)           ₹18,450
+ − paid by UPI                     ₹9,200   (QR ₹6,000 + phone ₹3,200)
+ − given on credit (udhaar)        ₹1,350   (Ramesh ₹850, Lakshmi ₹500)
+ = cash sales                      ₹7,900
+ + old udhaar collected (Suresh)     ₹600
+ − milk supplier                   ₹3,000
+ − tea ₹80, auto ₹200                ₹280
+ − owner took for home               ₹500
+ = expected in drawer              ₹6,720
+
+Counted: 8×₹500 + 5×₹200 + 12×₹100
+       + 6×₹50 + 7×₹20 + 3×₹10     ₹6,670
+Gap                                 −₹50   → Short by ₹50</code></pre>
+        <p>This exact example is one of the app&rsquo;s automated tests.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/din-close-daily-cash-tally.git
+cd din-close-daily-cash-tally
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+flutter run -d chrome       # or in a browser on a laptop at the counter
+
+flutter test                # the tally rules and the screen flow
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One record on the phone (or in the browser&rsquo;s local storage): tonight&rsquo;s figures and every closed day. There is no account, no server, no sync and no analytics, and the app makes no network calls. The released Android app asks for no internet permission.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>One screen</h3>
+          <p>Every figure of the close in the order you have them, with the gap at the top updating as you type.</p>
+        </div>
+        <div class="feat">
+          <h3>Note-by-note count</h3>
+          <p>Rupee or peso notes and coins with pieces and subtotals, plus a line for loose coins or a lump figure.</p>
+        </div>
+        <div class="feat">
+          <h3>Personal cash kept apart</h3>
+          <p>&ldquo;Owner took for personal use&rdquo; is its own line, never mixed into shop expenses, and is totalled over the week and month.</p>
+        </div>
+        <div class="feat">
+          <h3>Leakage over time</h3>
+          <p>One short day is noise; a pattern is not. Days short, total short and the worst day over 7 and 30 days.</p>
+        </div>
+        <div class="feat">
+          <h3>Message for the owner</h3>
+          <p>Whoever closes copies a plain summary &mdash; expected, counted, short or over, what was left for tomorrow &mdash; and sends it from their own chat app.</p>
+        </div>
+        <div class="feat">
+          <h3>India and the Philippines</h3>
+          <p>&#8377; with lakh grouping, UPI and udhaar; or &#8369;, GCash / Maya and utang, with sentimo coins in the count.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does <strong>not read your bank, UPI, GCash or Maya account</strong>: the digital figure is whatever you type, so check it against the payment app&rsquo;s own history. It has <strong>no cloud sync and no automatic backup</strong> &mdash; the book lives on one phone or browser; copy the CSV now and then. It does not keep a customer credit ledger (credit given here is only to explain the drawer), stock, or GST/BIR invoices, and it is <strong>not an accounting package or a tax filing tool</strong>. Keeping personal drawings apart from shop expenses makes the books cleaner for your accountant; it does not by itself satisfy any book-keeping rule. A closed day is final; to correct one, close the same date again, which replaces it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
