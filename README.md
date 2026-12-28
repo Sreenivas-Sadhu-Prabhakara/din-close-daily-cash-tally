@@ -55,9 +55,9 @@ a statutory calculation; it keeps records that make the following obligations ea
 
 | Rule | How the app relates to it |
 | --- | --- |
-| Income-tax Act, 1961 (India), section 44AA — maintenance of books of account | Each closed day is a dated cash record (opening, receipts by mode, cash payments, closing count) that can be exported as CSV for the books. It is not itself a set of books of account. |
+| Income-tax Act, 2025 (India), section 62 — maintenance of books of account, from 1 April 2026 (<https://egazette.gov.in/WriteReadData/2025/265620.pdf>, checked 22 Dec 2026). For years up to 31 March 2026: Income-tax Act, 1961, section 44AA | Each closed day is a dated cash record (opening, receipts by mode, cash payments, closing count) that can be exported as CSV for the books. It is not itself a set of books of account. |
 | Central Goods and Services Tax Act, 2017 (India), section 35 — accounts and other records | Sales are entered as totals from the shop's own bill book; the app does not issue or store tax invoices. |
-| National Internal Revenue Code (Philippines), section 232 — keeping of books of accounts | As for 44AA: a daily cash record to support, not replace, the books the BIR requires. |
+| National Internal Revenue Code (Philippines), section 232 — keeping of books of accounts | As for India: a daily cash record to support, not replace, the books the BIR requires. |
 | Owner's drawings kept apart from business expenses (general accounting practice, no section number) | "Owner took for personal use" is a separate line, never netted into shop expenses, and is totalled over 7 and 30 days. |
 
 Thresholds and rules change; check current rules with your accountant for anything tax-related.
